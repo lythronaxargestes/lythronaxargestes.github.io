@@ -100,6 +100,10 @@ Trolley Hill Park,1800 Taylor Ave N,Seattle,98109,47.635143,-122.347039,Y,2026-1
 Morgan Junction,6413 California Ave SW,Seattle,98136,47.545507,-122.387528,Y,2026-11-03
 3001 E Madison,3001 E Madison St,Seattle,98112,47.625169,-122.293173,Y,2026-11-05
 Japanese Garden,1075 Lake Washington Blvd E,Seattle,98112,47.627312,-122.2952,Y,2026-11-05
+Pelly Place Natural Area,6762 Murray Ave SW,Seattle,98136,47.541492,-122.39309,Y,2026-11-23
+Solstice Park,7400 Fauntleroy Way SW,Seattle,98136,47.536414,-122.390347,Y,2026-11-23
+Cascade Place,5119 Palmer Ct NW,Seattle,98107,47.666216,-122.358092,Y,2026-11-29
+Sunset Place,105 NW 52nd St,Seattle,98107,47.666686,-122.357602,Y,2026-11-29
 12th and Howe Play Park,1200 W Howe St,Seattle,98119,47.636097,-122.372985,N,
 12th Ave S Viewpoint,2821 12TH Ave S,Seattle,98144,47.577953,-122.317765,N,
 12th Ave Square Park,564 12th Ave,Seattle,98122,47.607427,-122.316455,N,
@@ -231,7 +235,6 @@ Carillon Woods,5429 106th Ave NE,Kirkland,98033,47.656655391673,-122.19950133320
 Carleton Center,2319 Westmont Way W,Seattle,98199,47.639414,-122.406385,N,
 Carleton Highlands,3298 Perkins Ln W,Seattle,98199,47.650028,-122.415934,N,
 Cascade Park,SE 162nd St & 122nd Ave SE,Renton,98058,47.45817121,-122.17578553,N,
-Cascade Place,5119 Palmer Ct NW,Seattle,98107,47.666216,-122.358092,N,
 Cascade Playground,333 Pontius Ave N,Seattle,98109,47.621405,-122.332355,N,
 Cascade View Community Park,14211 37th Avenue South,Tukwila,98168,47.475875251492,-122.286556884083,N,
 Cascade View Park,16202 NE 40th Street,Redmond,98052,47.64712050544736,-122.12305331494981,N,
@@ -774,7 +777,6 @@ Parkside Wetlands,,Des Moines,98198,47.38203276050109,-122.30108009815211,N,
 Parkwood Park South,,Renton,98055,47.46059678354934,-122.18948488386545,N,
 Parsons Gardens,650 W Highland Dr,Seattle,98119,47.629868,-122.366082,N,
 Peace Park,NE 40th St & NE Pacific St,Seattle,98105,47.65543,-122.323616,N,
-Pelly Place Natural Area,6762 Murray Ave SW,Seattle,98136,47.541492,-122.39309,Y,2026-11-23
 Peppi's Playground,3233 E Spruce St,Seattle,98122,47.602723,-122.290602,N,
 Perrigo Heights Open Space,Education Hill off of NE 97th Way between 174th Court NE and 175th Court NE,Redmond,98052,47.688489173808094,-122.1067367756194,N,
 Perrigo Park,9011 196th Ave NE,Redmond,98052,47.68327380465301,-122.0831560506622,N,
@@ -906,7 +908,6 @@ Skyway Park,S 120th Pl and 70th Pl S,Seattle,98178,47.49478353276941,-122.242682
 Slater Park,2835 60th Place SE,Mercer Island,98040,47.584981797029,-122.252366708142,N,
 Smith Woods,176 Ave NE and NE 124th Street,Redmond,98052,47.710114478038946,-122.10390232506408,N,
 Snyder's Corner Park,6720 132nd Ave NE,Kirkland,98033,47.66598341505253,-122.16280847363726,N,
-Solstice Park,7400 Fauntleroy Way SW,Seattle,98136,47.536414,-122.390347,Y,2026-11-23
 Somerset Greenbelts,4738 136th Avenue SE,Bellevue,98006,47.559608110858,-122.1591989944,N,
 Sonju Park,,Des Moines,98198,47.38006571785192,-122.31041836562893,N,
 Soos Creek Park and Trail,140th Way SE and Hwy 169 to SE 266th St and 148th SE,Kent,98042,47.391346937030754,-122.151622344093,N,
@@ -959,7 +960,6 @@ Sunset Neighborhood Park,,Renton,98056,47.49998943389551,-122.18254415108512,N,
 Sunset Park,2837 139th Avenue SE,Bellevue,98005,47.587037752638,-122.15575200207,N,
 Sunset Park,1420 69th St SE,Auburn,98092,47.24531534320345,-122.21210491535214,N,
 Sunset Park,244 Sunset Dr,Pacific,98047,47.265374,-122.244417,N,
-Sunset Place,105 NW 52nd St,Seattle,98107,47.666686,-122.357602,N,
 Sunset Playfield,18th Ave S and 136th St,SeaTac,98168,47.4782164587087,-122.31186978465435,N,
 Sunset Ravine Greenbelt,13400 SE 40th Street,Bellevue,98006,47.575924971755,-122.16074398415,N,
 Sunset School Park,17800 10th Ave NW,Shoreline,98177,47.75811390366434,-122.36773019572642,N,
