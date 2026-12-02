@@ -1,6 +1,7 @@
 """Render a short video of seattle_parks_map.html for one park.
 
-The video opens centred on the given park's marker with its pop-up open, in a
+The video opens centred on the given park's pop-up (not its marker, which sits
+just below it) with the pop-up open, in a
 slightly magnified view of the map that settles to full size, then zooms out
 smoothly (continuous fractional zoom, not Leaflet's discrete zoom levels) while
 the pop-up fades, until every marker is on screen, and holds on that final
@@ -42,8 +43,6 @@ from seattle_parks_helpers import apply_backup_data, distance_m, load_parks_from
 
 START_ZOOM = 19  # capped at the map's max zoom (19) in SETUP_JS
 FIT_PADDING_PX = 60  # margin around the outermost markers in the final view
-TILE_TIMEOUT_MS = 20000
-TILE_TIMEOUT_TEXT = str(TILE_TIMEOUT_MS)  # substituted into FRAME_JS
 
 # Hide the overlays (every position:fixed box, plus Leaflet's top-left zoom and
 # locate controls) and kill CSS transitions so each captured frame is exact.
@@ -84,7 +83,19 @@ SETUP_JS = """
     map.setView(target.getLatLng(), effectiveStartZoom, {animate: false});
     target.openPopup();
 
-    const parkPx = map.project(target.getLatLng(), 0);
+    // The opening is centred on the pop-up's box, not the marker: measure the
+    // box's centre relative to the marker in the full-size view (screen px) and
+    // convert that to zoom-0 world px, so it replaces the park as the anchor.
+    const container = map.getContainer().getBoundingClientRect();
+    const popupBox = target.getPopup().getElement().querySelector(".leaflet-popup-content-wrapper").getBoundingClientRect();
+    const markerScreen = map.latLngToContainerPoint(target.getLatLng());
+    const popupOffset = {
+        x: popupBox.left + popupBox.width / 2 - container.left - markerScreen.x,
+        y: popupBox.top + popupBox.height / 2 - container.top - markerScreen.y,
+    };
+    const markerPx = map.project(target.getLatLng(), 0);
+    const inv0Anchor = 1 / Math.pow(2, effectiveStartZoom);
+    const parkPx = L.point(markerPx.x + popupOffset.x * inv0Anchor, markerPx.y + popupOffset.y * inv0Anchor);
     const endPx = map.project(endCentre, 0);
 
     // The whole video is one camera zoom about a single fixed screen point
@@ -163,14 +174,13 @@ async ({progress, popupOpacity, introScale}) => {
     }
     const raf = () => new Promise((resolve) => requestAnimationFrame(resolve));
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-    const start = performance.now();
     await raf();
+    // Wait for every tile to finish (a failed tile counts as complete, so this ends).
     const pending = () => Array.from(document.querySelectorAll("img.leaflet-tile")).some((t) => !t.complete);
-    while (pending() && performance.now() - start < __TIMEOUT__) await sleep(20);
+    while (pending()) await sleep(20);
     await raf();
-    return !pending();
 }
-""".replace("__TIMEOUT__", TILE_TIMEOUT_TEXT)
+"""
 
 
 def hermite(p0: float, p1: float, m0: float, m1: float, duration: float, tau: float) -> float:
@@ -313,14 +323,10 @@ def render(park: dict, args: argparse.Namespace, output: Path) -> None:
     encoder = start_encoder(output, fps, comment)
     encoder_stdin = encoder.stdin
     assert encoder_stdin is not None  # start_encoder opens it with stdin=PIPE
-    stale_frames = 0
 
     def capture(page, progress: float, popup_opacity: float, intro_scale: float = 0.0) -> None:
-        nonlocal stale_frames
         params = {"progress": progress, "popupOpacity": popup_opacity, "introScale": intro_scale}
-        settled = page.evaluate(FRAME_JS, params)
-        if not settled:
-            stale_frames += 1
+        page.evaluate(FRAME_JS, params)
         png = page.screenshot(type="png")
         encoder_stdin.write(png)
 
@@ -368,8 +374,6 @@ def render(park: dict, args: argparse.Namespace, output: Path) -> None:
     code = encoder.wait()
     if code != 0:
         sys.exit(f"ffmpeg failed with exit code {code}")
-    if stale_frames:
-        print(f"Warning: {stale_frames} frame(s) were captured before all map tiles finished loading", file=sys.stderr)
     print(f"Wrote {output}")
 
 
