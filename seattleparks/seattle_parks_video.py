@@ -87,11 +87,14 @@ SETUP_JS = """
     // box's centre relative to the marker in the full-size view (screen px) and
     // convert that to zoom-0 world px, so it replaces the park as the anchor.
     const container = map.getContainer().getBoundingClientRect();
-    const popupBox = target.getPopup().getElement().querySelector(".leaflet-popup-content-wrapper").getBoundingClientRect();
+    const popupEl = target.getPopup().getElement();
+    const popupBox = popupEl.querySelector(".leaflet-popup-content-wrapper").getBoundingClientRect();
+    // The pointer tip hangs below the box and counts as part of the tooltip.
+    const tipBottom = popupEl.querySelector(".leaflet-popup-tip").getBoundingClientRect().bottom;
     const markerScreen = map.latLngToContainerPoint(target.getLatLng());
     const popupOffset = {
         x: popupBox.left + popupBox.width / 2 - container.left - markerScreen.x,
-        y: popupBox.top + popupBox.height / 2 - container.top - markerScreen.y,
+        y: (popupBox.top + tipBottom) / 2 - container.top - markerScreen.y,
     };
     const markerPx = map.project(target.getLatLng(), 0);
     const inv0Anchor = 1 / Math.pow(2, effectiveStartZoom);
