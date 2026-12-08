@@ -403,8 +403,7 @@ def plot_map(parks: list[dict], last_updated: str, since_date: str | None) -> No
             if not marker:
                 continue
             goto_marker_js = (
-                f"{m.get_name()}.setView([{lp['latitude']}, {lp['longitude']}], 16); "
-                f"{marker.get_name()}.openPopup(); return false;"
+                f"gotoPark({lp['latitude']}, {lp['longitude']}, {marker.get_name()}); return false;"
             )
             links.append(f'<div><a href="#" onclick="{goto_marker_js}">{lp["name"]}</a></div>')
         label = "Latest parks visited:" if len(links) > 1 else "Latest park visited:"
@@ -468,6 +467,14 @@ def plot_map(parks: list[dict], last_updated: str, since_date: str | None) -> No
     search_index_json = json.dumps(search_index)
     search_script = f"""
     <script>
+    // Centre on a marker and open its popup. Leaflet's setView animates when the target is already
+    // in view, and opening the popup mid-animation triggers its autopan, which cancels the recentre
+    // (so jumping between two visible markers left the view where it was). Recentre without
+    // animation so the view has settled before the popup opens.
+    window.gotoPark = function(lat, lon, marker) {{
+        {m.get_name()}.setView([lat, lon], 16, {{animate: false}});
+        marker.openPopup();
+    }};
     (function() {{
         var parksSearchIndex = {search_index_json};
         var input = document.getElementById("parkSearchInput");
@@ -497,8 +504,7 @@ def plot_map(parks: list[dict], last_updated: str, since_date: str | None) -> No
                 item.addEventListener("mouseenter", function() {{ item.style.background = "#eeeeea"; }});
                 item.addEventListener("mouseleave", function() {{ item.style.background = "transparent"; }});
                 item.addEventListener("click", function() {{
-                    {m.get_name()}.setView([p.lat, p.lon], 16);
-                    window[p.marker].openPopup();
+                    gotoPark(p.lat, p.lon, window[p.marker]);
                     input.value = "";
                     results.innerHTML = "";
                     results.style.display = "none";
